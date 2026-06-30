@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "QueueItem": {
+      "title": "QueueItem",
+      "description": "A player waiting or hunting",
+      "type": "object",
+      "properties": {
+        "playerName": { "type": "string" },
+        "vocation": { "type": "string", "enum": ["Knight", "Druid", "Sorcerer", "Paladin"] },
+        "level": { "type": "integer" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["waiting", "called", "preparing", "hunting"] },
+        "calledAt": { "type": "string", "format": "date-time" },
+        "acceptedAt": { "type": "string", "format": "date-time" },
+        "startedHuntAt": { "type": "string", "format": "date-time" },
+        "huntType": { "type": "string", "enum": ["Solo", "Duo", "Trio"] },
+        "partners": { "type": "string" }
+      },
+      "required": ["playerName", "vocation", "level", "joinedAt", "status", "huntType"]
+    },
+    "HistoryLog": {
+      "title": "HistoryLog",
+      "description": "Audit logs of actions",
+      "type": "object",
+      "properties": {
+        "playerName": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerName", "action", "details", "timestamp"]
+    },
+    "PlayerStats": {
+      "title": "PlayerStats",
+      "description": "Cumulative player hunt statistics",
+      "type": "object",
+      "properties": {
+        "playerName": { "type": "string" },
+        "vocation": { "type": "string" },
+        "totalHunts": { "type": "integer" },
+        "totalHours": { "type": "number" },
+        "timesSkipped": { "type": "integer" },
+        "timesOffline": { "type": "integer" }
+      },
+      "required": ["playerName", "vocation"]
+    },
+    "ScreenshotProof": {
+      "title": "ScreenshotProof",
+      "description": "Comprovantes of letters uploaded",
+      "type": "object",
+      "properties": {
+        "playerName": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerName", "imageUrl", "description", "timestamp"]
+    },
+    "DiscordConfig": {
+      "title": "DiscordConfig",
+      "description": "Discord webhook config",
+      "type": "object",
+      "properties": {
+        "webhookUrl": { "type": "string" },
+        "mentionRole": { "type": "string" }
+      },
+      "required": ["webhookUrl"]
+    }
+  },
+  "firestore": {
+    "queue": { "schema": "QueueItem", "description": "Active hunt and wait list" },
+    "logs": { "schema": "HistoryLog", "description": "Audit logging for actions" },
+    "stats": { "schema": "PlayerStats", "description": "Weekly ranking stats" },
+    "proofs": { "schema": "ScreenshotProof", "description": "Screen evidence of letter in hunt" },
+    "configs": { "schema": "DiscordConfig", "description": "Global settings for Discord bot and server sync" }
+  }
+}

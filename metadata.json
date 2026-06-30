@@ -1,0 +1,6 @@
+{
+  "name": "Tibia Hunt Organizer",
+  "description": "An automated system to coordinate player hunt times and queueing, featuring a real-time queue, detailed action history logs, Discord webhook notifications, and ranking statistics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
